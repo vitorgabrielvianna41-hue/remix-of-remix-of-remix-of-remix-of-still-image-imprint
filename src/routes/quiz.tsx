@@ -6,7 +6,7 @@ import { FunnelGuard } from "@/components/funnel-guard";
 import { useFunnel } from "@/components/funnel-provider";
 import { getGroup } from "@/lib/cartas-catalog";
 import { normalizeFirstName } from "@/lib/funnel";
-import { copyForStep, gestureOptionsForTheme, getInterlude, optionsForStep } from "@/lib/questions";
+import { copyForStep, gestureOptionsForTheme, getInterlude, optionsForStep, situationOptionsForTheme } from "@/lib/questions";
 import { trackFunnelEvent } from "@/lib/analytics";
 import type { AnswerKey } from "@/lib/funnel";
 
@@ -36,6 +36,7 @@ function QuizPage() {
   const [locked, setLocked] = useState(false);
   const [openingCard, setOpeningCard] = useState(false);
   const [nameInput, setNameInput] = useState("");
+  const [selectedSituation, setSelectedSituation] = useState("");
   const timerRef = useRef<number | undefined>(undefined);
   const headingRef = useRef<HTMLHeadingElement>(null);
   const currentStep = state?.step;
@@ -82,9 +83,10 @@ function QuizPage() {
     timerRef.current = window.setTimeout(() => goToStep(Math.min(8, step + 1)), 180);
   };
 
-  const chooseCard = (id: number) => {
+  const chooseCard = (id: number, label: string) => {
     if (locked) return;
     setLocked(true);
+    setSelectedSituation(label);
     setAnswer("q4", id);
     timerRef.current = window.setTimeout(() => {
       setLocked(false);
@@ -121,7 +123,7 @@ function QuizPage() {
           {state.interlude && selectedCard ? (
             <div className="interlude">
               <span className="interlude-star" aria-hidden="true">✦</span>
-              <p className="interlude-context">“{selectedCard.option}”</p>
+              <p className="interlude-context">“{selectedSituation || selectedCard.option}”</p>
               <h1 ref={headingRef} tabIndex={-1}>Um instante para você</h1>
               <p>{getInterlude(state.answers.q3, selectedCard.id)}</p>
               <button className="primary-button" type="button" onClick={() => goToStep(5)}>Continuar</button>
@@ -139,13 +141,12 @@ function QuizPage() {
               ) : step === 4 && selectedGroup ? (
                 <>
                   <div className="choice-list">
-                    {selectedGroup.cards.map((card) => (
-                      <button className={`choice-button ${state.answers.q4 === card.id ? "selected" : ""}`} type="button" key={card.id} disabled={locked} aria-pressed={state.answers.q4 === card.id} onClick={() => chooseCard(card.id)}>
-                        <HandHeart aria-hidden="true" /><span>{card.option}</span><ArrowRight className="choice-arrow" aria-hidden="true" />
+                    {situationOptionsForTheme(state.answers.q3).map((option) => (
+                      <button className={`choice-button ${(selectedSituation ? selectedSituation === option.label : selectedCard?.option === option.label) ? "selected" : ""}`} type="button" key={option.label} disabled={locked} aria-pressed={selectedSituation ? selectedSituation === option.label : selectedCard?.option === option.label} onClick={() => chooseCard(option.cardId, option.label)}>
+                        <HandHeart aria-hidden="true" /><span>{option.label}</span><ArrowRight className="choice-arrow" aria-hidden="true" />
                       </button>
                     ))}
                   </div>
-                  <button className="text-button" type="button" onClick={() => goToStep(3)}>Escolher outro tema</button>
                 </>
               ) : step === 8 ? (
                 <>

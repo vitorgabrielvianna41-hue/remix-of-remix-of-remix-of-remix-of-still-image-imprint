@@ -36,6 +36,7 @@ use the editor.
 - Customize the Aurora player through official attributes and mounted control handles; keep custom progress driven only by currentTime/duration and real events, with fullscreen on the outer frame to preserve its overlays.
 - Content routes own their metadata; the root keeps the Portuguese document shell and error boundaries.
 - Quiz completion validates the current answer snapshot synchronously and persists the local result; navigate only after the provider commits completion, so deferred React updates cannot block or redirect the reveal.
+- Keep quiz situation aliases in the question helpers mapped to existing card IDs, so extra choices do not expand the 49-card catalog.
 
 ## Linting
 

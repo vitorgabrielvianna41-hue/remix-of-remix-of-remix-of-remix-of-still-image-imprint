@@ -68,6 +68,12 @@ export function gestureOptionsForTheme(theme: ThemeCode | undefined) {
   return theme ? GESTURE_OPTIONS[theme] : [];
 }
 
+export function situationOptionsForTheme(theme: ThemeCode | undefined) {
+  const group = JOURNEY_GROUPS.find((item) => item.code === theme);
+  const options = group?.cards.map((card) => ({ cardId: card.id, label: card.option })) ?? [];
+  return theme === "A" ? [...options, { cardId: 1, label: "Para que alguém volte" }] : options;
+}
+
 export function getGestureLabel(theme: ThemeCode | undefined, value: string | undefined) {
   return gestureOptionsForTheme(theme).find(([option]) => option === value)?.[1] ?? "";
 }
