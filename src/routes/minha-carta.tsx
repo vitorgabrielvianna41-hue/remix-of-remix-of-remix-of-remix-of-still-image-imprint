@@ -52,7 +52,7 @@ function ResultPage() {
           <h1 ref={headingRef} tabIndex={-1}>{name ? `${name}, aqui está a sua carta.` : "Aqui está a sua carta."}</h1>
           <Envelope number={card.id} />
           <div className="card-heading">
-            <p className="chosen-intention">Você escolheu <strong>“{card.option}”</strong></p>
+            <p className="chosen-intention">Você escolheu <strong>“{state.answers.q4Label ?? card.option}”</strong></p>
             <p className="card-devotion">{group.theme} • Carta {String(card.id).padStart(2, "0")}</p>
             <h2>{card.title}</h2>
           </div>

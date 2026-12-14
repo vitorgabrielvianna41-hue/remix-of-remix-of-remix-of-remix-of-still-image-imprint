@@ -23,6 +23,8 @@ describe("Quiz completion", () => {
     const selection = { ...answers, q4: option?.cardId };
     expect(isQuizComplete(selection)).toBe(true);
     expect(getResultCard(selection)?.title).toBe("Mais um Prato na Mesa");
+    saveFunnel({ ...createFunnel("return-intention"), answers: { ...selection, q4Label: "Para que alguém volte" } });
+    expect(loadFunnel()?.answers.q4Label).toBe("Para que alguém volte");
     expect(situationOptionsForTheme("B").some((item) => item.label === "Para que alguém volte")).toBe(false);
   });
   it("invalidates the old early offer without losing answers or playback", () => {

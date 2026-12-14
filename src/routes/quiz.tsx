@@ -36,7 +36,6 @@ function QuizPage() {
   const [locked, setLocked] = useState(false);
   const [openingCard, setOpeningCard] = useState(false);
   const [nameInput, setNameInput] = useState("");
-  const [selectedSituation, setSelectedSituation] = useState("");
   const timerRef = useRef<number | undefined>(undefined);
   const headingRef = useRef<HTMLHeadingElement>(null);
   const currentStep = state?.step;
@@ -69,6 +68,7 @@ function QuizPage() {
   const questionKey = QUESTION_KEYS[step - 1];
   const selectedGroup = getGroup(state.answers.q3);
   const selectedCard = selectedGroup?.cards.find((card) => card.id === state.answers.q4);
+  const selectedSituation = state.answers.q4Label ?? selectedCard?.option ?? "";
   const progress = step === 8 ? (state.answers.q8 ? 100 : 87.5) : ((step - 1) / 8) * 100;
 
   const goToStep = (next: number) => {
@@ -86,8 +86,8 @@ function QuizPage() {
   const chooseCard = (id: number, label: string) => {
     if (locked) return;
     setLocked(true);
-    setSelectedSituation(label);
     setAnswer("q4", id);
+    setAnswer("q4Label", label);
     timerRef.current = window.setTimeout(() => {
       setLocked(false);
       setInterlude(true);

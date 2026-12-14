@@ -10,6 +10,7 @@ const answersSchema = z.object({
   q2: z.string().max(30).optional(),
   q3: themeSchema.optional(),
   q4: z.number().int().min(1).max(49).optional(),
+  q4Label: z.string().max(100).optional(),
   q5: z.enum(["palavras", "distracoes", "tempo", "conhecer"]).optional(),
   q6: z.enum(["manha", "dia", "noite", "depende"]).optional(),
   q7: z.enum(["ler", "ouvir", "ambos"]).optional(),

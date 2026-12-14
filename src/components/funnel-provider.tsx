@@ -62,8 +62,10 @@ export function FunnelProvider({ children }: { children: ReactNode }) {
       if (value === undefined) delete answers[key];
       if (key === "q3" && current.answers.q3 !== value) {
         delete answers.q4;
+        delete answers.q4Label;
         delete answers.q8;
       }
+      if (key === "q4") delete answers.q4Label;
       const next = {
         ...current,
         answers,
