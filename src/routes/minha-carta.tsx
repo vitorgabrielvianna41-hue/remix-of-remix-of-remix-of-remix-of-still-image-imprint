@@ -56,7 +56,7 @@ function ResultPage() {
             <p className="card-devotion">{group.theme} • Carta {String(card.id).padStart(2, "0")}</p>
             <h2>{card.title}</h2>
           </div>
-          <Link className="primary-button message-cta" to="/apresentacao">Assistir à mensagem da Madre Helena</Link>
+          <Link className="primary-button message-cta" to="/apresentacao">Receber à mensagem da Madre Helena</Link>
           <section className="excerpt-section" aria-labelledby="excerpt-title">
             <h2 id="excerpt-title">Um trecho para você</h2>
             <blockquote>“{card.excerpt}”</blockquote>
@@ -64,7 +64,7 @@ function ResultPage() {
           <section className="gesture-section">
             <h2>Um gesto para hoje</h2>
             <p>{gesture}</p>
-            <Link className="primary-button message-cta" to="/apresentacao">Assistir à mensagem da Madre Helena</Link>
+            <Link className="primary-button message-cta" to="/apresentacao">Receber à mensagem da Madre Helena</Link>
           </section>
         </section>
 
