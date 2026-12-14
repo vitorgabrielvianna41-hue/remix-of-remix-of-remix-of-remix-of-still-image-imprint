@@ -22,7 +22,7 @@ export const GESTURE_OPTIONS: Record<ThemeCode, readonly (readonly [string, stri
   A: [["sentar", "Sentar sem pressa com alguém"], ["ouvir", "Ouvir até o fim"], ["ligacao", "Fazer uma ligação"], ["rezar-longe", "Rezar por quem está longe"]],
   B: [["passo", "Dar um pequeno passo"], ["orientacao", "Pedir orientação"], ["prioridade", "Organizar uma prioridade"], ["pensar", "Reservar um tempo para pensar"]],
   C: [["agradecer", "Agradecer a alguém"], ["anotar", "Anotar uma coisa boa"], ["celebrar", "Celebrar em casa"], ["rezar-agradecimento", "Rezar em agradecimento"]],
-  D: [["ave-maria", "Rezar uma Ave-Maria"], ["biblia", "Abrir a Bíblia"], ["silencio", "Ficar em silêncio"], ["terco", "Retomar o terço"]],
+  D: [["mensagem", "Pensar em uma mensagem sem cobrança"], ["escutar", "Me preparar para ouvir com calma"], ["respeitar", "Respeitar o tempo e os limites dessa pessoa"], ["cuidar", "Cuidar de mim enquanto espero"]],
   E: [["lembranca", "Guardar uma lembrança"], ["oracao", "Fazer uma oração"], ["conversar", "Conversar com alguém"], ["tempo", "Respeitar meu tempo"]],
   F: [["ajuda", "Pedir ajuda"], ["descansar", "Descansar um pouco"], ["companhia", "Aceitar companhia"], ["rezar-mim", "Rezar por mim"]],
   G: [["ouvir-calma", "Ouvir com calma"], ["responder", "Pensar antes de responder"], ["limite", "Respeitar um limite"], ["serenidade", "Pedir serenidade"]],
@@ -32,14 +32,23 @@ const THEME_INTERLUDES: Record<ThemeCode, string> = {
   A: "Pense em um gesto pequeno que faria diferença em casa.",
   B: "Você pode começar pedindo luz para o próximo passo.",
   C: "Lembre de um detalhe deste dia que você gostaria de agradecer.",
-  D: "Uma frase sincera já pode ser o começo da sua oração.",
+  D: "A saudade pode ser acolhida sem virar cobrança. Um reencontro depende da vontade dos dois; você pode cuidar do seu coração e respeitar o tempo dessa pessoa.",
   E: "Dê a essa lembrança o tempo que ela merece.",
   F: "Você também pode incluir seu próprio nome na oração.",
   G: "Peça serenidade para reconhecer o que está ao seu alcance.",
 };
 
-export function copyForStep(step: number, name = "") {
+export function copyForStep(step: number, name = "", theme?: ThemeCode) {
   const vocative = name ? `${name}, ` : "";
+  if (theme === "D") {
+    switch (step) {
+      case 4: return "O que aconteceu entre você e essa pessoa?";
+      case 5: return "O que mais pesa no seu coração enquanto espera essa pessoa voltar?";
+      case 6: return "Quando você quer reservar um instante para acolher essa saudade?";
+      case 7: return "Como você prefere receber a reflexão para esse momento de saudade?";
+      case 8: return "Que gesto pode ajudar você a viver essa espera com mais cuidado?";
+    }
+  }
   switch (step) {
     case 1: return "Por quem você quer rezar hoje?";
     case 2: return "Como posso te chamar?";
@@ -53,7 +62,8 @@ export function copyForStep(step: number, name = "") {
   }
 }
 
-export function optionsForStep(step: number): readonly (readonly [string, string])[] {
+export function optionsForStep(step: number, theme?: ThemeCode): readonly (readonly [string, string])[] {
+  if (step === 5 && theme === "D") return [["palavras", "Não sei o que dizer a essa pessoa"], ["distracoes", "Não paro de pensar nela"], ["tempo", "A espera está sendo difícil"], ["conhecer", "Quero acolher minha saudade sem pressionar"]];
   switch (step) {
     case 1: return QUESTION_OPTIONS[1];
     case 3: return QUESTION_OPTIONS[3];

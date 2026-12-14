@@ -131,7 +131,7 @@ function QuizPage() {
           ) : (
             <>
               <span className="question-kicker">SUA INTENÇÃO DE ORAÇÃO</span>
-              <h1 ref={headingRef} tabIndex={-1}>{copyForStep(step, state.answers.q2)}</h1>
+              <h1 ref={headingRef} tabIndex={-1}>{copyForStep(step, state.answers.q2, state.answers.q3)}</h1>
               {step === 2 ? (
                 <div className="name-form">
                   <label htmlFor="first-name">Seu primeiro nome</label>
@@ -162,7 +162,7 @@ function QuizPage() {
                 </>
               ) : (
                 <div className="choice-list">
-                  {optionsForStep(step).map(([value, label]) => (
+                  {optionsForStep(step, state.answers.q3).map(([value, label]) => (
                     <button className={`choice-button ${state.answers[questionKey ?? "q1"] === value ? "selected" : ""}`} type="button" key={label} disabled={locked} aria-pressed={state.answers[questionKey ?? "q1"] === value} onClick={() => choose(value)}>
                       <HandHeart aria-hidden="true" /><span>{label}</span><ArrowRight className="choice-arrow" aria-hidden="true" />
                     </button>

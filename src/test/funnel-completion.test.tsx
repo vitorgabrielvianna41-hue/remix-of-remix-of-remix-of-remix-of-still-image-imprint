@@ -3,7 +3,7 @@ import { afterEach, describe, expect, it } from "vitest";
 import { FunnelProvider, useFunnel } from "@/components/funnel-provider";
 import { VSL_VERSION } from "@/config";
 import { JOURNEY_GROUPS } from "@/lib/cartas-catalog";
-import { optionsForStep, situationOptionsForTheme } from "@/lib/questions";
+import { gestureOptionsForTheme, getGestureLabel, optionsForStep, situationOptionsForTheme } from "@/lib/questions";
 import { createFunnel, FUNNEL_STORAGE_KEY, getResultCard, isQuizComplete, loadFunnel, normalizeFirstName, saveFunnel, type QuizAnswers } from "@/lib/funnel";
 
 const answers: QuizAnswers = {
@@ -17,6 +17,21 @@ afterEach(() => {
 });
 
 describe("Quiz completion", () => {
+  it("completes and restores every reunion situation with its matching card and gesture", () => {
+    const gestures = gestureOptionsForTheme("D");
+    expect(gestures.map(([value]) => value)).toEqual(["mensagem", "escutar", "respeitar", "cuidar"]);
+    expect(situationOptionsForTheme("D").map((item) => item.cardId)).toEqual([22, 23, 24, 25, 26, 27, 28]);
+    for (const situation of situationOptionsForTheme("D")) {
+      for (const [value, label] of gestures) {
+        const selection: QuizAnswers = { ...answers, q3: "D", q4: situation.cardId, q4Label: situation.label, q8: value };
+        expect(isQuizComplete(selection)).toBe(true);
+        expect(getResultCard(selection)?.option).toBe(situation.label);
+        expect(getGestureLabel("D", value)).toBe(label);
+        saveFunnel({ ...createFunnel("reunion"), answers: selection, quizCompleted: true });
+        expect(loadFunnel()?.answers).toEqual(selection);
+      }
+    }
+  });
   it("offers the return intention in step 3 and not in step 4", () => {
     const option = optionsForStep(3).find(([, label]) => label === "Para que alguém volte");
     expect(option?.[0]).toBe("D");

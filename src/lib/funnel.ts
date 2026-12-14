@@ -127,6 +127,20 @@ const prayerFormat: Record<string, string> = {
 };
 
 export function buildPrayerTips(answers: QuizAnswers) {
+  if (answers.q3 === "D") {
+    const waitingTips: Record<string, string> = {
+      palavras: "Você pode pensar no que gostaria de dizer, sem cobrar uma resposta.",
+      distracoes: "Uma pausa pode ajudar a acolher a saudade sem deixar de cuidar de você.",
+      tempo: "Você pode viver um dia de cada vez, respeitando o tempo de cada pessoa.",
+      conhecer: "Acolha sua saudade sem pressionar a outra pessoa.",
+    };
+    return [
+      "Intenção: pela saudade e pelo desejo de reencontro com quem você ama.",
+      `Momento: ${prayerTime[answers.q6 ?? ""] ?? "em um momento tranquilo"}.`,
+      waitingTips[answers.q5 ?? ""] ?? "Cuide de você durante essa espera.",
+      `Formato preferido: ${prayerFormat[answers.q7 ?? ""] ?? "no seu ritmo"}.`,
+    ];
+  }
   return [
     `Intenção: ${prayerPerson[answers.q1 ?? ""] ?? "pela intenção escolhida"}.`,
     `Momento: ${prayerTime[answers.q6 ?? ""] ?? "em um momento tranquilo"}.`,

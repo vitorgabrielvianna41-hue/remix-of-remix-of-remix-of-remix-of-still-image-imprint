@@ -44,14 +44,14 @@ export const JOURNEY_GROUPS: readonly JourneyGroup[] = [
     { id: 20, option: "Quero celebrar uma conquista em família", title: "A Foto que Faltava", excerpt: "Jesus, ao celebrar esta conquista, quero lembrar de quem trabalhou em silêncio para que ela acontecesse." },
     { id: 21, option: "Quero agradecer ao fim do dia", title: "Antes de Apagar a Luz", excerpt: "Senhor, antes que o sono venha, quero Te contar qual foi a melhor parte do meu dia." },
   ] },
-  { code: "D", devotion: "Nossa Senhora de Fátima", theme: "Oração e vida de fé", journey: "Voltar a rezar", cards: [
-    { id: 22, option: "Quero voltar depois de muito tempo", title: "Faz Tempo, Jesus", excerpt: "Faz tempo que eu ensaio este começo, Jesus. Hoje estou aqui e quero conversar Contigo." },
-    { id: 23, option: "Minha atenção se dispersa", title: "Quando o Pensamento Vai Longe", excerpt: "Senhor, quando eu me distrair, ensina-me a voltar com a mesma calma de quem chama um amigo pelo nome." },
-    { id: 24, option: "Tenho só um minuto", title: "Entre o Café e a Porta", excerpt: "Jesus, nestes poucos instantes antes de sair, coloco nas Tuas mãos as pessoas que vou encontrar." },
-    { id: 25, option: "Quero rezar de manhã", title: "Antes das Notificações", excerpt: "Que minha primeira palavra desta manhã seja para Ti, Senhor." },
-    { id: 26, option: "Quero recuperar o hábito do terço", title: "A Primeira Conta", excerpt: "Maria, acompanha-me nesta primeira Ave-Maria e ajuda-me a guardar no coração a vida de Jesus." },
-    { id: 27, option: "Faltam palavras", title: "Uma Frase Já Basta", excerpt: "Senhor, eu tinha tanta coisa para dizer. Por enquanto, recebe o meu silêncio." },
-    { id: 28, option: "Quero encerrar o dia em oração", title: "Depois que a Casa Dorme", excerpt: "Jesus, quero terminar este dia Contigo, inclusive com as coisas que ficaram pela metade." },
+  { code: "D", devotion: "Nossa Senhora de Fátima", theme: "Saudade e reaproximação", journey: "Um caminho de reencontro", cards: [
+    { id: 22, option: "Quero que alguém que amo volte", title: "Um Lugar para o Reencontro", excerpt: "Jesus, acolhe a saudade de quem eu amo. Se houver um caminho de reencontro que faça bem a nós dois, ajuda-nos a reconhecê-lo, respeitando a liberdade de cada um." },
+    { id: 23, option: "Nos afastamos depois de uma discussão", title: "Depois das Palavras Difíceis", excerpt: "Senhor, ajuda-me a reconhecer o que feriu nossa relação e a cuidar das minhas palavras, sem exigir que o outro esteja pronto no mesmo momento." },
+    { id: 24, option: "Sinto falta de alguém que foi embora", title: "A Saudade que Ficou", excerpt: "Jesus, recebe a falta que essa pessoa faz e ajuda-me a cuidar de mim enquanto não sei se nossos caminhos vão se encontrar novamente." },
+    { id: 25, option: "Quero retomar o contato", title: "Uma Mensagem com Carinho", excerpt: "Senhor, dá-me serenidade para perceber se é hora de abrir uma conversa e sabedoria para respeitar a resposta, inclusive quando ela for silêncio." },
+    { id: 26, option: "Estou esperando uma resposta dessa pessoa", title: "Enquanto a Resposta Não Vem", excerpt: "Maria, acompanha-me nesta espera. Que eu não abandone minha própria vida nem transforme minha saudade em cobrança." },
+    { id: 27, option: "Quero uma nova chance para nós", title: "Se Pudermos Recomeçar", excerpt: "Jesus, se houver vontade dos dois de recomeçar, ajuda-nos a construir uma relação com mais escuta, respeito e cuidado." },
+    { id: 28, option: "Quero paz enquanto espero um reencontro", title: "Paz para Esta Espera", excerpt: "Senhor, ajuda-me a viver o dia de hoje com paz, mesmo sem saber quando ou se haverá um reencontro." },
   ] },
   { code: "E", devotion: "Nossa Senhora das Dores", theme: "Saudade e consolo", journey: "Guardar uma lembrança", cards: [
     { id: 29, option: "Sinto falta de uma voz", title: "A Voz no Corredor", excerpt: "Jesus, recebe a saudade que me visita quando imagino ouvir aquela voz chamando meu nome." },

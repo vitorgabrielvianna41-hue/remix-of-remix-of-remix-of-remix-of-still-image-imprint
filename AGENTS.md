@@ -37,6 +37,7 @@ use the editor.
 - Content routes own their metadata; the root keeps the Portuguese document shell and error boundaries.
 - Quiz completion validates the current answer snapshot synchronously and persists the local result; navigate only after the provider commits completion, so deferred React updates cannot block or redirect the reveal.
 - Keep quiz situation aliases in the question helpers mapped to existing card IDs, so extra choices do not expand the 49-card catalog.
+- A theme change must align its situation cards, interlude, follow-up questions, gestures and result tips; keep card IDs stable to preserve saved selections.
 
 ## Linting
 
