@@ -4,7 +4,7 @@ const THEME_LABELS: Record<ThemeCode, string> = {
   A: "Minha família",
   B: "Uma escolha ou dificuldade",
   C: "Uma graça que quero agradecer",
-  D: "Minha vontade de voltar a rezar",
+  D: "Para que alguém volte",
   E: "A saudade de alguém",
   F: "O cansaço de cuidar de tudo",
   G: "Uma relação que precisa de paz",
@@ -12,7 +12,7 @@ const THEME_LABELS: Record<ThemeCode, string> = {
 
 export const QUESTION_OPTIONS = {
   1: [["mim", "Por mim"], ["alguem", "Por alguém que amo"], ["familia", "Pela minha família"], ["varias", "Por mim e por outras pessoas"], ["doente", "Por alguém doente"]],
-  3: [...JOURNEY_GROUPS.map((group): readonly [string, string] => [group.code, THEME_LABELS[group.code]]), ["A", "Para que alguém volte"]],
+  3: JOURNEY_GROUPS.map((group): readonly [string, string] => [group.code, THEME_LABELS[group.code]]),
   5: [["palavras", "Faltam palavras"], ["distracoes", "Minha cabeça não para"], ["tempo", "Falta tempo"], ["conhecer", "Só quero conhecer as cartas"]],
   6: [["manha", "Ao acordar"], ["dia", "Durante o dia"], ["noite", "Antes de dormir"], ["depende", "Depende do dia"]],
   7: [["ler", "Lendo"], ["ouvir", "Ouvindo"], ["ambos", "Lendo e ouvindo"]],

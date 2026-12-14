@@ -19,7 +19,9 @@ afterEach(() => {
 describe("Quiz completion", () => {
   it("offers the return intention in step 3 and not in step 4", () => {
     const option = optionsForStep(3).find(([, label]) => label === "Para que alguém volte");
-    expect(option?.[0]).toBe("A");
+    expect(option?.[0]).toBe("D");
+    expect(optionsForStep(3).filter(([, label]) => label === "Para que alguém volte")).toHaveLength(1);
+    expect(optionsForStep(3).some(([, label]) => label === "Minha vontade de voltar a rezar")).toBe(false);
     for (const group of JOURNEY_GROUPS) {
       expect(situationOptionsForTheme(group.code).some((item) => item.label === "Para que alguém volte")).toBe(false);
     }
