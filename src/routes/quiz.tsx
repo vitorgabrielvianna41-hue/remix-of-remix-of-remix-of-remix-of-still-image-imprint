@@ -163,7 +163,7 @@ function QuizPage() {
               ) : (
                 <div className="choice-list">
                   {optionsForStep(step).map(([value, label]) => (
-                    <button className={`choice-button ${state.answers[questionKey ?? "q1"] === value ? "selected" : ""}`} type="button" key={value} disabled={locked} aria-pressed={state.answers[questionKey ?? "q1"] === value} onClick={() => choose(value)}>
+                    <button className={`choice-button ${state.answers[questionKey ?? "q1"] === value ? "selected" : ""}`} type="button" key={label} disabled={locked} aria-pressed={state.answers[questionKey ?? "q1"] === value} onClick={() => choose(value)}>
                       <HandHeart aria-hidden="true" /><span>{label}</span><ArrowRight className="choice-arrow" aria-hidden="true" />
                     </button>
                   ))}

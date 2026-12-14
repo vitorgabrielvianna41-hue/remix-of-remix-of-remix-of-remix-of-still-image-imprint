@@ -3,7 +3,7 @@ import { afterEach, describe, expect, it } from "vitest";
 import { FunnelProvider, useFunnel } from "@/components/funnel-provider";
 import { VSL_VERSION } from "@/config";
 import { JOURNEY_GROUPS } from "@/lib/cartas-catalog";
-import { situationOptionsForTheme } from "@/lib/questions";
+import { optionsForStep, situationOptionsForTheme } from "@/lib/questions";
 import { createFunnel, FUNNEL_STORAGE_KEY, getResultCard, isQuizComplete, loadFunnel, normalizeFirstName, saveFunnel, type QuizAnswers } from "@/lib/funnel";
 
 const answers: QuizAnswers = {
@@ -17,15 +17,12 @@ afterEach(() => {
 });
 
 describe("Quiz completion", () => {
-  it("accepts the return intention as a family reunion without changing the 49 cards", () => {
-    const option = situationOptionsForTheme("A").find((item) => item.label === "Para que alguém volte");
-    expect(option?.cardId).toBe(1);
-    const selection = { ...answers, q4: option?.cardId };
-    expect(isQuizComplete(selection)).toBe(true);
-    expect(getResultCard(selection)?.title).toBe("Mais um Prato na Mesa");
-    saveFunnel({ ...createFunnel("return-intention"), answers: { ...selection, q4Label: "Para que alguém volte" } });
-    expect(loadFunnel()?.answers.q4Label).toBe("Para que alguém volte");
-    expect(situationOptionsForTheme("B").some((item) => item.label === "Para que alguém volte")).toBe(false);
+  it("offers the return intention in step 3 and not in step 4", () => {
+    const option = optionsForStep(3).find(([, label]) => label === "Para que alguém volte");
+    expect(option?.[0]).toBe("A");
+    for (const group of JOURNEY_GROUPS) {
+      expect(situationOptionsForTheme(group.code).some((item) => item.label === "Para que alguém volte")).toBe(false);
+    }
   });
   it("invalidates the old early offer without losing answers or playback", () => {
     const state = {

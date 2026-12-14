@@ -12,7 +12,7 @@ const THEME_LABELS: Record<ThemeCode, string> = {
 
 export const QUESTION_OPTIONS = {
   1: [["mim", "Por mim"], ["alguem", "Por alguém que amo"], ["familia", "Pela minha família"], ["varias", "Por mim e por outras pessoas"], ["doente", "Por alguém doente"]],
-  3: JOURNEY_GROUPS.map((group): readonly [string, string] => [group.code, THEME_LABELS[group.code]]),
+  3: [...JOURNEY_GROUPS.map((group): readonly [string, string] => [group.code, THEME_LABELS[group.code]]), ["A", "Para que alguém volte"]],
   5: [["palavras", "Faltam palavras"], ["distracoes", "Minha cabeça não para"], ["tempo", "Falta tempo"], ["conhecer", "Só quero conhecer as cartas"]],
   6: [["manha", "Ao acordar"], ["dia", "Durante o dia"], ["noite", "Antes de dormir"], ["depende", "Depende do dia"]],
   7: [["ler", "Lendo"], ["ouvir", "Ouvindo"], ["ambos", "Lendo e ouvindo"]],
@@ -71,7 +71,7 @@ export function gestureOptionsForTheme(theme: ThemeCode | undefined) {
 export function situationOptionsForTheme(theme: ThemeCode | undefined) {
   const group = JOURNEY_GROUPS.find((item) => item.code === theme);
   const options = group?.cards.map((card) => ({ cardId: card.id, label: card.option })) ?? [];
-  return theme === "A" ? [...options, { cardId: 1, label: "Para que alguém volte" }] : options;
+  return options;
 }
 
 export function getGestureLabel(theme: ThemeCode | undefined, value: string | undefined) {
