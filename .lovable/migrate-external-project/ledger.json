@@ -1,0 +1,68 @@
+{
+  "source": "uploaded code archive",
+  "capabilities": [
+    {
+      "capability": "code and appearance",
+      "source": "index.html",
+      "outcome": "original HTML preserved and opened as native document",
+      "status": "verified",
+      "next_action": null
+    },
+    {
+      "capability": "schema and records",
+      "source": "static HTML inspection",
+      "outcome": "not applicable; no application database present",
+      "status": "not_applicable",
+      "next_action": null
+    },
+    {
+      "capability": "auth identities and authorization",
+      "source": "static HTML inspection",
+      "outcome": "not applicable; no account sign-in present",
+      "status": "not_applicable",
+      "next_action": null
+    },
+    {
+      "capability": "uploaded media and fonts",
+      "source": "archive fonts and original Netlify img/provas paths",
+      "outcome": "bundled fonts and recovered cover in Lovable Assets; other images and proof videos remain on original hosted URLs",
+      "status": "verified",
+      "next_action": null
+    },
+    {
+      "capability": "external providers",
+      "source": "config and script call sites",
+      "outcome": "VTurb playback and original Cakto checkout URL verified; original Meta, UTMify and Hubla scripts retained at official URLs",
+      "status": "partially_verified",
+      "next_action": "verify live analytics events and a real payment after publishing; no payment performed"
+    },
+    {
+      "capability": "quiz result submission",
+      "source": "SERVIDOR_QUIZ call site in index.html",
+      "outcome": "retain original external post-sale app endpoint; source contains no schema or user export",
+      "status": "pending_external_verification",
+      "next_action": "owner must verify purchase-linked access and result retrieval on existing service"
+    },
+    {
+      "capability": "public endpoints callbacks webhooks schedules secrets",
+      "source": "static document inspection",
+      "outcome": "no owned endpoints or secrets in archive; checkout uses original callback query markers",
+      "status": "not_applicable",
+      "next_action": null
+    },
+    {
+      "capability": "informative page",
+      "source": "informativo/ link; page not bundled",
+      "outcome": "retrieve original public informative document",
+      "status": "verified",
+      "next_action": null
+    },
+    {
+      "capability": "cutover and verification",
+      "source": "new project preview",
+      "outcome": "desktop/mobile appearance, complete quiz, reload resume, informative navigation and VTurb playback verified; lint and tests passed",
+      "status": "partially_verified",
+      "next_action": "publish and verify original provider access and purchase-linked result delivery"
+    }
+  ]
+}
