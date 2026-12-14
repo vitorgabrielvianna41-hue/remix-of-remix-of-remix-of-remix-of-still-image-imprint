@@ -4,8 +4,8 @@ export const VSL_SOURCE = {
   orientation: "vertical",
 } as const;
 
-export const VSL_VERSION = "apresentacao-49-cartas-v3";
-export const CTA_SECONDS_BEFORE_END = 50;
+export const VSL_VERSION = "apresentacao-49-cartas-v4";
+export const CTA_SECONDS_BEFORE_END = 40;
 export const CHECKOUT_URL = "https://pay.wiapy.com/MwmrcWtfjms";
 export const SUPPORT_EMAIL = "";
 export const TERMS_URL = "";

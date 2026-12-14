@@ -40,7 +40,7 @@ describe("Wistia presentation", () => {
     expect(Reflect.get(player, "currentTime")).toBe(60);
   });
 
-  it("reads actual player time and duration and unlocks with 50 seconds remaining, not 50.1", () => {
+  it("reads actual player time and duration and unlocks with 40 seconds remaining, not 40.1", () => {
     let shown = false;
     const onTimeUpdate = vi.fn((seconds: number, duration: number) => {
       shown = offerStateAfterProgress(shown, seconds, duration);
@@ -51,13 +51,16 @@ describe("Wistia presentation", () => {
     Object.defineProperties(player, { currentTime: { value: 20, writable: true }, duration: { value: 300 } });
     act(() => { player.dispatchEvent(new Event("time-update")); });
     expect(shown).toBe(false);
-    Reflect.set(player, "currentTime", 249.9);
-    act(() => { player.dispatchEvent(new Event("time-update")); });
-    expect(shown).toBe(false);
     Reflect.set(player, "currentTime", 250);
     act(() => { player.dispatchEvent(new Event("time-update")); });
+    expect(shown).toBe(false);
+    Reflect.set(player, "currentTime", 259.9);
+    act(() => { player.dispatchEvent(new Event("time-update")); });
+    expect(shown).toBe(false);
+    Reflect.set(player, "currentTime", 260);
+    act(() => { player.dispatchEvent(new Event("time-update")); });
     expect(shown).toBe(true);
-    expect(onTimeUpdate).toHaveBeenLastCalledWith(250, 300);
+    expect(onTimeUpdate).toHaveBeenLastCalledWith(260, 300);
     expect(offerStateAfterProgress(shown, 0, 300)).toBe(true);
   });
 
@@ -81,7 +84,7 @@ describe("Wistia presentation", () => {
     expect(offerStateAfterProgress(false, 0, 300)).toBe(false);
     expect(offerStateAfterProgress(false, 20, 0)).toBe(false);
     expect(offerStateAfterProgress(false, 250, Number.NaN)).toBe(false);
-    expect(offerStateAfterProgress(false, 549.9, 600)).toBe(false);
-    expect(offerStateAfterProgress(false, 550, 600)).toBe(true);
+    expect(offerStateAfterProgress(false, 559.9, 600)).toBe(false);
+    expect(offerStateAfterProgress(false, 560, 600)).toBe(true);
   });
 });
